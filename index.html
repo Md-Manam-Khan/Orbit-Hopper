@@ -6,6 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Orbit Hopper: a one-tap arcade game. Orbit, release, latch onto the next anchor, and dodge the mines.">
   <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+  <meta name="theme-color" content="#0b0b1e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -17,5 +21,6 @@
   <script src="js/render.js"></script>
   <script src="js/shop.js"></script>
   <script src="js/main.js"></script>
+  <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>
