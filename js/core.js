@@ -1,4 +1,3 @@
-// core.js: canvas setup, helpers, saved data (localStorage), skins, sound
 const cv=document.getElementById('c'),g=cv.getContext('2d');
 let W,H,D;
 function rs(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0)}

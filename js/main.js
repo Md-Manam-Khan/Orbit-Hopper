@@ -1,6 +1,6 @@
-// main.js: game loop and startup (CrazyGames SDK init)
 let last=performance.now();
-function loop(now){
+function loop(now)
+{
   const dt=Math.min(.033,(now-last)/1000);last=now;
   if(state==='play'&&!paused){update(dt);mt+=dt;if(mt>.24){mt=0;beep(PENT[mi++%8]*(score>15?2:1),.2,'sine',.025)}}
   if(state==='over')t2+=dt;else t2=0;

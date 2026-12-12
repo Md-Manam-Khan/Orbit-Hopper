@@ -1,17 +1,20 @@
-// update.js: per-frame simulation (orbit, flight, latching, collisions)
-function update(dt){
+function update(dt)
+{
   t+=dt;p.cool-=dt;
   for(const m of mines)m.x=m.bx+Math.sin(t*m.sp+m.ph)*m.amp;
   for(const a of anchors)if(a.mv)a.x=Math.max(60,Math.min(W-60,a.bx+Math.sin(t*1.1+a.ph)*a.amp));
-  if(p.mode==='orbit'){
+  if(p.mode==='orbit')
+    {
     p.a+=p.dir*((260+Math.min(score,40)*4)/p.rad)*dt;
     p.x=p.anc.x+Math.cos(p.a)*p.rad;p.y=p.anc.y+Math.sin(p.a)*p.rad;
   }else{
     p.x+=p.vx*dt;p.y+=p.vy*dt;
-    for(const a of anchors){
+    for(const a of anchors)
+      {
       if(a.i===p.last&&p.cool>0)continue;
       const d=Math.hypot(p.x-a.x,p.y-a.y);
-      if(d<62){
+      if(d<62)
+        {
         p.rad=Math.max(34,d);p.a=Math.atan2(p.y-a.y,p.x-a.x);
         const cr=(p.x-a.x)*p.vy-(p.y-a.y)*p.vx;p.dir=cr>=0?1:-1;
         p.anc=a;p.mode='orbit';

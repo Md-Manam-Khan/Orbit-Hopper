@@ -1,4 +1,3 @@
-// input.js: tap/click/keyboard handling, pause on blur
 function tap(){if(paused){paused=false;return}if(state==='shop'){state='menu';return}if(state==='menu')start();else if(state==='over'){if(t2>.5)start()}else release()}
 let t2=0;
 addEventListener('pointerdown',e=>{e.preventDefault();const x=e.clientX,y=e.clientY;if(x>W-90&&y<50){muted=!muted;return}if(state==='shop'){shopTap(x,y);return}if((state==='menu'||state==='over')&&Math.abs(x-W/2)<90&&Math.abs(y-H*.8)<26){state='shop';return}tap()});

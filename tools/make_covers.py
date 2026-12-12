@@ -46,7 +46,6 @@ def make(W,H,name):
         sx,sy=A[2][0]+R*1.5,A[2][1]-R*1.1
         if sx<W-60*s:
             d.ellipse([sx-20*s,sy-20*s,sx+20*s,sy+20*s],outline=(90,200,255),width=int(4*s*k))
-    # title
     size=int(H*.2)
     while True:
         f=ImageFont.truetype(F,size)

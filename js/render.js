@@ -1,18 +1,20 @@
-// render.js: canvas drawing for the world, HUD and menus
-function draw(){
+function draw()
+{
   g.fillStyle='#0b0b1e';g.fillRect(0,0,W,H);
   g.save();
   if(shake>0)g.translate(R(-6,6)*shake*2,R(-6,6)*shake*2);
   for(let i=0;i<40;i++){const sx=(i*137)%W,sy=((i*251-camY*.3)%H+H)%H;g.fillStyle='rgba(255,255,255,.25)';g.fillRect(sx,sy,2,2)}
   g.translate(0,-camY);
-  for(const a of anchors){
+  for(const a of anchors)
+    {
     const cur=state==='play'&&p.anc===a;
     g.strokeStyle=cur?'rgba(0,255,200,.5)':'rgba(120,140,255,.18)';g.lineWidth=2;
     g.beginPath();g.arc(a.x,a.y,cur?p.rad:55,0,6.283);g.stroke();
     g.fillStyle=cur?'#00ffc8':(a.mv?'#ff9f43':'#7a8cff');g.shadowColor=g.fillStyle;g.shadowBlur=14;
     g.beginPath();g.arc(a.x,a.y,9,0,6.283);g.fill();g.shadowBlur=0;
   }
-  for(const m of mines){
+  for(const m of mines)
+    {
     g.fillStyle='#ff3d5a';g.shadowColor='#ff3d5a';g.shadowBlur=14;
     g.beginPath();
     for(let k=0;k<8;k++){const r=k%2?m.r*.6:m.r*1.2,an=k*Math.PI/4+t*2;g.lineTo(m.x+Math.cos(an)*r,m.y+Math.sin(an)*r)}

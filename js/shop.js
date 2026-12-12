@@ -1,10 +1,11 @@
-// shop.js: skin shop layout, taps and drawing
 function cardPos(i){const w=Math.min(110,(W-40)/3),gx=(W-3*w-20)/2;return{x:gx+(i%3)*(w+10),y:H*.2+Math.floor(i/3)*120,w:w,h:104}}
-function shopTap(x,y){
+function shopTap(x,y)
+{
   if(Math.abs(x-W/2)<90&&Math.abs(y-H*.85)<26){state='menu';return}
   SKINS.forEach((s,i)=>{const c=cardPos(i);if(x>c.x&&x<c.x+c.w&&y>c.y&&y<c.y+c.h){
     if(owned.includes(i))sel=i;else if(total>=s.p){total-=s.p;owned.push(i);sel=i;beep(700,.2,'triangle')}else beep(150,.15,'square');saveShop()}})}
-function drawShop(){
+function drawShop()
+{
   g.fillStyle='rgba(11,11,30,.94)';g.fillRect(0,0,W,H);g.textAlign='center';
   g.fillStyle='#00ffc8';g.font='800 34px system-ui';g.fillText('SKINS',W/2,H*.1);
   g.fillStyle='#7df';g.font='600 20px system-ui';g.fillText('\u25c6 '+total,W/2,H*.1+32);
