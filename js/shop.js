@@ -10,7 +10,7 @@ function drawShop()
   g.fillStyle='#00ffc8';g.font='800 34px system-ui';g.fillText('SKINS',W/2,H*.1);
   g.fillStyle='#7df';g.font='600 20px system-ui';g.fillText('\u25c6 '+total,W/2,H*.1+32);
   SKINS.forEach((s,i)=>{const c=cardPos(i);g.strokeStyle=i===sel?'#ffd84a':'#445';g.lineWidth=2;g.strokeRect(c.x,c.y,c.w,c.h);
-    g.fillStyle=g.shadowColor=s.c;g.shadowBlur=12;g.beginPath();g.arc(c.x+c.w/2,c.y+36,14,0,6.283);g.fill();g.shadowBlur=0;
+    g.fillStyle=g.shadowColor=s.c;g.shadowBlur=lowFx?0:12;g.beginPath();g.arc(c.x+c.w/2,c.y+36,14,0,6.283);g.fill();g.shadowBlur=0;
     g.fillStyle='#fff';g.font='600 16px system-ui';g.fillText(s.n,c.x+c.w/2,c.y+70);
     g.fillStyle=i===sel?'#ffd84a':owned.includes(i)?'#8f8':'#7df';g.font='500 14px system-ui';
     g.fillText(i===sel?'SELECTED':owned.includes(i)?'OWNED':'\u25c6 '+s.p,c.x+c.w/2,c.y+92)});

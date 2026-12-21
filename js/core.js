@@ -1,6 +1,6 @@
 const cv=document.getElementById('c'),g=cv.getContext('2d');
-let W,H,D;
-function rs(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0)}
+let W,H,D,PW,PX,lowFx=false;
+function rs(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;PW=Math.min(W,480);PX=(W-PW)/2;cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0)}
 addEventListener('resize',rs);rs();
 const R=(a,b)=>a+Math.random()*(b-a);
 let best=0;try{best=+localStorage.getItem('oh_best')||0}catch(e){}

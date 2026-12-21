@@ -2,7 +2,7 @@ function update(dt)
 {
   t+=dt;p.cool-=dt;
   for(const m of mines)m.x=m.bx+Math.sin(t*m.sp+m.ph)*m.amp;
-  for(const a of anchors)if(a.mv)a.x=Math.max(60,Math.min(W-60,a.bx+Math.sin(t*1.1+a.ph)*a.amp));
+  for(const a of anchors)if(a.mv)a.x=Math.max(PX+60,Math.min(PX+PW-60,a.bx+Math.sin(t*1.1+a.ph)*a.amp));
   if(p.mode==='orbit')
     {
     p.a+=p.dir*((260+Math.min(score,40)*4)/p.rad)*dt;
@@ -23,7 +23,7 @@ function update(dt)
         break;
       }
     }
-    if(p.x<-60||p.x>W+60||p.y<camY-80||p.y>camY+H+60)return die();
+    if(p.x<PX-60||p.x>PX+PW+60||p.y<camY-80||p.y>camY+H+60)return die();
   }
   for(const m of mines)if(Math.hypot(p.x-m.x,p.y-m.y)<m.r+6){if(shield){shield=0;m.y=1e9;shake=.3;beep(200,.2,'square');for(let i=0;i<20;i++)parts.push({x:p.x,y:p.y,vx:R(-200,200),vy:R(-200,200),l:1})}else return die()}
   for(const it of items)if(!it.d&&Math.hypot(p.x-it.x,p.y-it.y)<20){it.d=1;if(it.k==='g'){gems++;beep(880,.07)}else{shield=1;beep(660,.2,'triangle')}}

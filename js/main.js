@@ -1,6 +1,7 @@
-let last=performance.now();
+let last=performance.now(),fa=16,fn=0;
 function loop(now)
 {
+  if(now-last<100){fa=fa*.95+(now-last)*.05;if(++fn>120&&fa>24)lowFx=true;}
   const dt=Math.min(.033,(now-last)/1000);last=now;
   if(state==='play'&&!paused){update(dt);mt+=dt;if(mt>.24){mt=0;beep(PENT[mi++%8]*(score>15?2:1),.2,'sine',.025)}}
   if(state==='over')t2+=dt;else t2=0;
