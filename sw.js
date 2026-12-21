@@ -1,4 +1,4 @@
-const CACHE = 'orbit-hopper-v1';
+const CACHE = 'orbit-hopper-v3';
 
 const FILES = [
     './',
@@ -43,9 +43,18 @@ self.addEventListener('fetch', e => {
         new URL(e.request.url).origin !== location.origin
     ) return;
 
+    const opened = caches.open(CACHE);
+    let refresh;
+
     e.respondWith(
-        caches.match(e.request).then(
-            response => response || fetch(e.request)
-        )
+        opened.then(async cache => {
+            const hit = await cache.match(e.request);
+            const net = refresh = fetch(e.request).then(res => {
+                if (res.ok) return cache.put(e.request, res.clone()).then(() => res);
+                return res;
+            }).catch(() => hit);
+            return hit || net;
+        })
     );
+    e.waitUntil(opened.then(() => new Promise(r => setTimeout(r))).then(() => refresh));
 });
