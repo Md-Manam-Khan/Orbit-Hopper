@@ -1,4 +1,4 @@
-const CACHE = 'orbit-hopper-v3';
+const CACHE = 'orbit-hopper-v4';
 
 const FILES = [
     './',
